@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <defs>
+    <linearGradient id="agGrad" x1="0%" y1="100%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#4285F4"/>
+      <stop offset="45%" stop-color="#34A853"/>
+      <stop offset="75%" stop-color="#FBBC05"/>
+      <stop offset="100%" stop-color="#EA4335"/>
+    </linearGradient>
+  </defs>
+  <path fill="url(#agGrad)" d="M32 7L54 55H43.5L32 29.5L20.5 55H10L32 7Z"/>
+  <path fill="#FFFFFF" opacity="0.92" d="M32 23L41 44H23L32 23Z"/>
+  <ellipse cx="32" cy="54" rx="18" ry="3.5" fill="none" stroke="url(#agGrad)" stroke-width="3"/>
+</svg>

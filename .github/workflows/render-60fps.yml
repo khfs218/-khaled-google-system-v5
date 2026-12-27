@@ -1,0 +1,94 @@
+name: Render Khaled Google System v5 (60fps)
+
+on:
+  workflow_dispatch:
+    inputs:
+      language:
+        description: "One-Click Video Language (ar / en)"
+        required: true
+        default: "ar"
+        type: choice
+        options:
+          - "ar"
+          - "en"
+      primary_neon_color:
+        description: "Primary Neon Accent Hex (e.g. #00FF66)"
+        required: false
+        default: "#00FF66"
+        type: string
+      secondary_cyan_color:
+        description: "Secondary Cyan Accent Hex (e.g. #00D8FF)"
+        required: false
+        default: "#00D8FF"
+        type: string
+      render_qa_stills:
+        description: "Export 13 Visual QA PNG stills"
+        required: false
+        default: "true"
+        type: choice
+        options:
+          - "true"
+          - "false"
+  push:
+    branches: ["main"]
+    paths:
+      - "src/**"
+      - "public/**"
+      - "package.json"
+
+jobs:
+  render-video:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js 20
+        uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+          cache: "npm"
+
+      - name: Install Chromium libs & Arabic fonts
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y fonts-noto-core fonts-noto-ui-core fonts-dejavu-core libnss3 libatk1.0-0 libatk-bridge2.0-0 libcups2 libdrm2 libxkbcommon0 libxcomposite1 libxdamage1 libxfixes3 libxrandr2 libgbm1 libasound2t64 || true
+
+      - name: Install dependencies
+        run: npm install
+
+      - name: Auto-detect uploaded Veo 3 videos / images / voiceover
+        run: npm run detect-assets
+
+      - name: TypeScript strict verification
+        run: npm run typecheck
+
+      - name: Render 13 Visual QA Stills
+        if: ${{ github.event.inputs.render_qa_stills != 'false' }}
+        run: npm run qa:stills
+
+      - name: Upload Visual QA Stills Artifact
+        if: ${{ github.event.inputs.render_qa_stills != 'false' }}
+        uses: actions/upload-artifact@v4
+        with:
+          name: qa-stills-v5
+          path: out/qa/*.png
+          retention-days: 14
+
+      - name: Render 1080x1920 @ 60fps MP4 with One-Click Props
+        env:
+          LANG_VAL: ${{ github.event.inputs.language || 'ar' }}
+          NEON_VAL: ${{ github.event.inputs.primary_neon_color || '#00FF66' }}
+          CYAN_VAL: ${{ github.event.inputs.secondary_cyan_color || '#00D8FF' }}
+        run: |
+          PROPS="{"language":"$LANG_VAL","primaryNeonColor":"$NEON_VAL","secondaryCyanColor":"$CYAN_VAL"}"
+          npx remotion render src/index.ts KhaledGoogleSystem60fps out/khaled-google-system-v5-60fps.mp4 --props="$PROPS" --codec h264 --crf 17 --pixel-format yuv420p --overwrite
+
+      - name: Upload Final 60fps MP4 Artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: khaled-google-system-v5-60fps-mp4
+          path: out/khaled-google-system-v5-60fps.mp4
+          retention-days: 30

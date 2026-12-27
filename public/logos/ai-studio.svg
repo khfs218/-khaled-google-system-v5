@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <defs>
+    <linearGradient id="aisGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#00FF66"/>
+      <stop offset="100%" stop-color="#00C4FF"/>
+    </linearGradient>
+  </defs>
+  <rect x="6" y="6" width="52" height="52" rx="14" fill="none" stroke="url(#aisGrad)" stroke-width="4.5"/>
+  <path fill="url(#aisGrad)" d="M32 15C32 24.4 24.4 32 15 32C24.4 32 32 39.6 32 49C32 39.6 39.6 32 49 32C39.6 32 32 24.4 32 15Z"/>
+  <circle cx="47" cy="17" r="3.5" fill="#00FF66"/>
+</svg>
