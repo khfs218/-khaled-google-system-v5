@@ -42,25 +42,257 @@ export const Scene01IntroInvoice: React.FC<{ config: VideoCompositionProps }> = 
   const slamProgress = dampedSpring(frame, fps, 45, "slam");
   const shake = computeRecoilShake(frame, 45, 14, 16);
 
-  // 3D Camera Dolly-In along translateZ (0 -> +195px)
+  // 3D Camera Dolly-In along translateZ (0 -> +170px)
   const dollyZ = isPhase3D
-    ? speedGraphInterpolate(phase3DFrame, [0, 75], [0, 195], SPEED_GRAPH.extremeEaseOut)
+    ? speedGraphInterpolate(phase3DFrame, [0, 75], [0, 170], SPEED_GRAPH.extremeEaseOut)
     : 0;
 
   // Dynamic Depth-of-Field blur per Z-Plane (focal plane locked at Z=0 Mid Invoice)
   const focalPlaneZ = 0;
   const nearLeftBlur = computeDepthOfFieldBlur(160, focalPlaneZ, 0.01, 2.0);
-  const fgRightBokeh = computeDepthOfFieldBlur(360, focalPlaneZ, 0.032, 11.5);
+  const fgRightBokeh = computeDepthOfFieldBlur(360, focalPlaneZ, 0.032, 11.0);
 
-  // 2.0x Velocity Parallax on Foreground Caution Tape
-  const fgTapeTx = speedGraphInterpolate(phase3DFrame, [0, 75], [40, 290]);
-  const fgTapeTy = speedGraphInterpolate(phase3DFrame, [0, 75], [80, -180]);
-  const fgTapeScale = speedGraphInterpolate(phase3DFrame, [0, 75], [1.15, 1.65]);
+  // 2.0x Velocity Parallax on Foreground Caution Tape (sweeping cleanly across lower-right corner without hiding $0 stamp)
+  const fgTapeTx = speedGraphInterpolate(phase3DFrame, [0, 75], [260, 420]);
+  const fgTapeTy = speedGraphInterpolate(phase3DFrame, [0, 75], [560, 320]);
+  const fgTapeScale = speedGraphInterpolate(phase3DFrame, [0, 75], [1.0, 1.42]);
   const leftPhoneTx = speedGraphInterpolate(phase3DFrame, [0, 75], [-60, -165]);
 
   const stampScale = speedGraphInterpolate(slamProgress, [0, 1], [2.4, 1.0]);
   const ringOpacity = speedGraphInterpolate(phase3DFrame, [0, 22], [0.95, 0]);
   const ringScale = speedGraphInterpolate(phase3DFrame, [0, 22], [0.6, 2.1]);
+
+  if (DETECTED_ASSETS.introVideo) {
+    return (
+      <AbsoluteFill
+        style={{
+          backgroundColor: THEME.colors.pitchBlack,
+          overflow: "hidden",
+        }}
+      >
+        {/* 3D CAMERA + NULL RIG STAGE (Full-Bleed Burning Paper Invoice) */}
+        <CameraRig3D
+          camera={{
+            perspective: isPhase3D ? 1100 : 2000,
+            z: dollyZ,
+            rotateY: isPhase3D ? -18 : 0,
+            rotateX: isPhase3D ? 14 : 0,
+            rotateZ: isPhase3D ? -11 : 0,
+            scale: isPhase3D ? 1 : topDownScale,
+            shakeX: shake.x,
+            shakeY: shake.y,
+          }}
+        >
+          {/* PLANE 1 (Z=0, 100% Sharp Focal Plane): Full-Bleed Video + Compact "$0" Stamp */}
+          <CameraNullLayer
+            z={0}
+            blurPx={0}
+            style={{ width: 1080, height: 1920, overflow: "visible" }}
+          >
+            <div
+              style={{
+                position: "absolute",
+                inset: 0,
+                width: 1080,
+                height: 1920,
+                transform: "scale(1.12)",
+                overflow: "hidden",
+              }}
+            >
+              <OffthreadVideo
+                src={staticFile(DETECTED_ASSETS.introVideo)}
+                muted
+                style={{ width: "100%", height: "100%", objectFit: "cover" }}
+              />
+            </div>
+
+            {isPhase3D && (
+              <div
+                style={{
+                  position: "absolute",
+                  inset: 0,
+                  zIndex: 10,
+                  display: "flex",
+                  alignItems: "center",
+                  justifyContent: "center",
+                  pointerEvents: "none",
+                }}
+              >
+                <div
+                  style={{
+                    position: "absolute",
+                    width: 400,
+                    height: 400,
+                    borderRadius: "50%",
+                    border: `4px solid ${config.primaryNeonColor}`,
+                    opacity: ringOpacity,
+                    transform: `translateY(210px) scale(${ringScale})`,
+                  }}
+                />
+                <div
+                  style={{
+                    transform: `translateY(210px) scale(${stampScale}) rotate(-11deg)`,
+                    padding: "18px 46px",
+                    borderRadius: 24,
+                    background: "rgba(3, 24, 14, 0.78)",
+                    border: `5px solid ${config.primaryNeonColor}`,
+                    boxShadow: deepBoxGlow(config.primaryNeonColor, 1.1),
+                    display: "flex",
+                    flexDirection: "column",
+                    alignItems: "center",
+                  }}
+                >
+                  <LTRToken
+                    style={{
+                      fontSize: 118,
+                      fontWeight: 700,
+                      lineHeight: 0.95,
+                      color: config.primaryNeonColor,
+                      textShadow: deepTextGlow(config.primaryNeonColor, 1.15),
+                    }}
+                  >
+                    $0
+                  </LTRToken>
+                  <DirectionalText
+                    dir={copy.dir}
+                    style={{
+                      fontSize: 30,
+                      fontWeight: 700,
+                      color: "#FFFFFF",
+                      marginTop: 6,
+                      textAlign: "center",
+                    }}
+                  >
+                    {copy.intro.stampSub}
+                  </DirectionalText>
+                </div>
+              </div>
+            )}
+          </CameraNullLayer>
+
+          {/* PLANE 2 (Z=+150px): Left Thin Caution Tape framing left edge */}
+          {isPhase3D && (
+            <>
+              <CameraNullLayer
+                z={150}
+                x={-410}
+                y={-60}
+                rotateZ={-72}
+                blurPx={1.5}
+              >
+                <CautionTape width={1100} height={64} />
+              </CameraNullLayer>
+
+              {/* PLANE 3 (Z=+360px, Heavy Foreground Bokeh 11px, lower-right sweep) */}
+              <CameraNullLayer
+                z={360}
+                x={fgTapeTx}
+                y={fgTapeTy}
+                rotateZ={-40}
+                scale={fgTapeScale}
+                blurPx={fgRightBokeh}
+                style={{ pointerEvents: "none" }}
+              >
+                <CautionTape
+                  width={1850}
+                  height={165}
+                  text="WARNING • STOP PAYING $65/MO • GOOGLE FREE SYSTEM • "
+                />
+              </CameraNullLayer>
+            </>
+          )}
+        </CameraRig3D>
+
+        {/* Subtle Top & Bottom Readability Gradients (center paper stays 100% sharp) */}
+        <AbsoluteFill
+          style={{
+            pointerEvents: "none",
+            background:
+              "linear-gradient(180deg, rgba(4,6,9,0.78) 0%, rgba(4,6,9,0.42) 19%, rgba(4,6,9,0) 34%, rgba(4,6,9,0) 68%, rgba(4,6,9,0.46) 82%, rgba(4,6,9,0.82) 100%)",
+          }}
+        />
+
+        {/* Top Hook Text (قالوا strictly on the RIGHT in RTL) */}
+        <div
+          dir={copy.dir}
+          style={{
+            position: "absolute",
+            top: 165,
+            left: 0,
+            right: 0,
+            padding: "0 64px",
+            display: "flex",
+            justifyContent: "center",
+            alignItems: "baseline",
+            flexWrap: "wrap",
+            gap: 18,
+            fontSize: 60,
+            fontWeight: 700,
+            lineHeight: 1.25,
+            fontFamily: copy.dir === "rtl" ? THEME.fonts.arabic : THEME.fonts.display,
+            color: "#FFFFFF",
+            textShadow: "0 6px 28px rgba(0,0,0,0.85)",
+            zIndex: 30,
+          }}
+        >
+          <span
+            style={{
+              display: "inline-block",
+              opacity: word1Spring,
+              transform: `translateY(${(1 - word1Spring) * 28}px) scale(${0.92 + word1Spring * 0.08})`,
+            }}
+          >
+            {copy.intro.word1}
+          </span>
+          <span
+            style={{
+              display: "inline-block",
+              opacity: frame >= 15 ? word2Spring : 0,
+              transform: `translateY(${(1 - word2Spring) * 32}px)`,
+              color: "#FFE4E6",
+            }}
+          >
+            {copy.dir === "rtl" ? (
+              <>
+                تحتاج اشتراكات <LTRToken>$65</LTRToken>؟
+              </>
+            ) : (
+              copy.intro.word2
+            )}
+          </span>
+        </div>
+
+        {/* Bottom Subtitle */}
+        <div
+          style={{
+            position: "absolute",
+            bottom: 165,
+            left: 0,
+            right: 0,
+            padding: "0 72px",
+            zIndex: 30,
+          }}
+        >
+          <DirectionalText
+            dir={copy.dir}
+            style={{
+              fontSize: 30,
+              fontWeight: 600,
+              lineHeight: 1.5,
+              color: "#F1F5F9",
+              textAlign: "center",
+              textShadow: "0 4px 20px rgba(0,0,0,0.92)",
+            }}
+          >
+            {copy.intro.subtitleBeforePrice}{" "}
+            <LTRToken style={{ color: "#FFFFFF", fontWeight: 700 }}>$2,000</LTRToken>
+          </DirectionalText>
+        </div>
+
+        <FilmGrainAndVignette grainOpacity={0.06} vignetteStrength={0.58} />
+      </AbsoluteFill>
+    );
+  }
 
   return (
     <AbsoluteFill
@@ -190,20 +422,12 @@ export const Scene01IntroInvoice: React.FC<{ config: VideoCompositionProps }> = 
               padding: "56px 52px",
             }}
           >
-            {isPhase3D && (DETECTED_ASSETS.introVideo || DETECTED_ASSETS.introImage) && (
+            {isPhase3D && DETECTED_ASSETS.introImage && (
               <AbsoluteFill style={{ opacity: 0.48 }}>
-                {DETECTED_ASSETS.introVideo ? (
-                  <OffthreadVideo
-                    src={staticFile(DETECTED_ASSETS.introVideo)}
-                    muted
-                    style={{ width: "100%", height: "100%", objectFit: "cover" }}
-                  />
-                ) : DETECTED_ASSETS.introImage ? (
-                  <Img
-                    src={staticFile(DETECTED_ASSETS.introImage)}
-                    style={{ width: "100%", height: "100%", objectFit: "cover" }}
-                  />
-                ) : null}
+                <Img
+                  src={staticFile(DETECTED_ASSETS.introImage)}
+                  style={{ width: "100%", height: "100%", objectFit: "cover" }}
+                />
                 <AbsoluteFill
                   style={{
                     background:
@@ -430,20 +654,20 @@ export const Scene01IntroInvoice: React.FC<{ config: VideoCompositionProps }> = 
 
             <CameraNullLayer
               z={150}
-              x={leftPhoneTx * 0.7 - 480}
-              y={-180}
-              rotateZ={-68}
-              blurPx={1.2}
+              x={-410}
+              y={-60}
+              rotateZ={-72}
+              blurPx={1.5}
             >
               <CautionTape width={1100} height={64} />
             </CameraNullLayer>
 
-            {/* PLANE 3 (Z=+360px, Heavy Foreground Bokeh 11.5px, 2.0x Velocity Parallax) */}
+            {/* PLANE 3 (Z=+360px, Heavy Foreground Bokeh 11px, 2.0x Velocity Parallax) */}
             <CameraNullLayer
               z={360}
-              x={fgTapeTx + 240}
-              y={fgTapeTy + 420}
-              rotateZ={-52}
+              x={fgTapeTx}
+              y={fgTapeTy}
+              rotateZ={-40}
               scale={fgTapeScale}
               blurPx={fgRightBokeh}
               style={{ pointerEvents: "none" }}

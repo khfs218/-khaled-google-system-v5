@@ -170,19 +170,22 @@ export const Scene05SunlitPhone: React.FC<{ config: VideoCompositionProps }> = (
             )}
           </div>
 
-          {frame >= 104 && frame < 200 && (
+          {frame >= 104 && frame < 138 && (
             <div
               style={{
                 position: "absolute",
-                left: -245,
+                left: -165,
                 top: 560,
-                opacity: speedGraphInterpolate(frame, [104, 122], [0, 1]),
+                opacity:
+                  frame < 124
+                    ? speedGraphInterpolate(frame, [104, 122], [0, 1])
+                    : speedGraphInterpolate(frame, [124, 136], [1, 0]),
                 display: "flex",
                 flexDirection: "column",
                 alignItems: "center",
               }}
             >
-              <DirectionalText dir={copy.dir} style={{ fontSize: 36, fontWeight: 700, color: "#FFFFFF", textShadow: "0 6px 20px rgba(0,0,0,0.7)" }}>
+              <DirectionalText dir={copy.dir} style={{ fontSize: 32, fontWeight: 700, color: "#FFFFFF", textShadow: "0 6px 20px rgba(0,0,0,0.7)" }}>
                 {copy.sunlitPhone.deskArrowText}
               </DirectionalText>
               <svg width={180} height={80} viewBox="0 0 180 80">
@@ -256,18 +259,20 @@ export const Scene05SunlitPhone: React.FC<{ config: VideoCompositionProps }> = (
                 <span>{copy.sunlitPhone.imessagePrefix}</span>
                 <span style={{ position: "relative", display: "inline-flex", alignItems: "center", gap: 10 }}>
                   <GeminiLogo size={42} />
-                  <LTRToken style={{ fontWeight: 700, fontSize: 48 }}>Gemini!</LTRToken>
-                  <svg width={220} height={22} viewBox="0 0 220 22" style={{ position: "absolute", bottom: -16, left: 0, overflow: "visible" }}>
-                    <path
-                      d="M4 12 Q 28 2, 54 12 T 106 12 T 160 12 T 214 12"
-                      fill="none"
-                      stroke="#FF2E4C"
-                      strokeWidth="7"
-                      strokeLinecap="round"
-                      strokeDasharray={260}
-                      strokeDashoffset={260 * (1 - underlineDraw)}
-                    />
-                  </svg>
+                  <span style={{ position: "relative", display: "inline-block" }}>
+                    <LTRToken style={{ fontWeight: 700, fontSize: 48 }}>Gemini!</LTRToken>
+                    <svg width={165} height={22} viewBox="0 0 165 22" style={{ position: "absolute", bottom: -16, left: 0, overflow: "visible" }}>
+                      <path
+                        d="M3 12 Q 22 2, 42 12 T 82 12 T 122 12 T 162 12"
+                        fill="none"
+                        stroke="#FF2E4C"
+                        strokeWidth="7"
+                        strokeLinecap="round"
+                        strokeDasharray={210}
+                        strokeDashoffset={210 * (1 - underlineDraw)}
+                      />
+                    </svg>
+                  </span>
                 </span>
               </DirectionalText>
             </div>

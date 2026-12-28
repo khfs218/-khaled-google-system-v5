@@ -100,9 +100,13 @@ export const Scene09BreatherStars: React.FC<{ config: VideoCompositionProps }> =
               {copy.breather.part2Prefix}{" "}
               <span style={{ position: "relative", display: "inline-block" }}>
                 {copy.breather.part2Highlight}
-                <svg width={370} height={28} viewBox="0 0 370 28" style={{ position: "absolute", bottom: -20, right: 0, overflow: "visible" }}>
+                <svg width={370} height={28} viewBox="0 0 370 28" style={{ position: "absolute", bottom: -28, right: copy.dir === "rtl" ? 0 : undefined, left: copy.dir === "ltr" ? 0 : undefined, overflow: "visible" }}>
                   <path
-                    d="M4 14 Q 35 2, 66 14 T 128 14 T 190 14 T 252 14 T 314 14 T 366 14"
+                    d={
+                      copy.dir === "rtl"
+                        ? "M366 14 Q 335 2, 304 14 T 242 14 T 180 14 T 118 14 T 56 14 T 4 14"
+                        : "M4 14 Q 35 2, 66 14 T 128 14 T 190 14 T 252 14 T 314 14 T 366 14"
+                    }
                     fill="none"
                     stroke={config.primaryNeonColor}
                     strokeWidth="9"

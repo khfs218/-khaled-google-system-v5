@@ -81,15 +81,15 @@ export const Scene14OutroKhaledPhone: React.FC<{ config: VideoCompositionProps }
       <CameraRig3D
         camera={{
           perspective: 1000,
-          y: -110 + (1 - notifSpring) * -56 + floatY,
+          y: -125 + (1 - notifSpring) * -56 + floatY,
           scale: 0.86 + notifSpring * 0.14,
-          rotateY: -10,
+          rotateY: 12,
           rotateX: 6,
-          rotateZ: -3,
+          rotateZ: 8,
         }}
         style={{ opacity: notifSpring }}
       >
-        <div style={{ position: "relative", width: 850 }}>
+        <div style={{ position: "relative", width: 740 }}>
           <div
             style={{
               position: "absolute",

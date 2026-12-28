@@ -60,15 +60,15 @@ export const Scene08StepperPendulum: React.FC<{ config: VideoCompositionProps }>
   const step1 = dampedSpring(frame, fps, 20, "pop");
   const line12 = speedGraphInterpolate(frame, [74, 110], [0, 1]);
   const step2 = dampedSpring(frame, fps, 104, "pop");
-  const line23 = speedGraphInterpolate(frame, [186, 218], [0, 1]);
-  const step3 = dampedSpring(frame, fps, 212, "pop");
+  const line23 = speedGraphInterpolate(frame, [148, 176], [0, 1]);
+  const step3 = dampedSpring(frame, fps, 170, "pop");
 
-  const camScale = speedGraphInterpolate(frame, [0, 52, 90, 290, 312], [0.98, 1.0, 1.42, 1.42, 1.25], SPEED_GRAPH.counterRoll);
+  const camScale = speedGraphInterpolate(frame, [0, 52, 90, 290, 312], [0.98, 1.0, 1.16, 1.16, 1.12], SPEED_GRAPH.counterRoll);
   const dirSign = isRTL ? 1 : -1;
   const camX = speedGraphInterpolate(
     frame,
     [0, 55, 108, 165, 222, 285],
-    [0, 0, -245 * dirSign, 185 * dirSign, -245 * dirSign, 185 * dirSign],
+    [0, 0, -75 * dirSign, 65 * dirSign, -75 * dirSign, 65 * dirSign],
     SPEED_GRAPH.counterRoll
   );
   const camY = speedGraphInterpolate(frame, [0, 60, 130, 215, 295], [20, 80, 10, -140, -155], SPEED_GRAPH.counterRoll);
@@ -84,7 +84,7 @@ export const Scene08StepperPendulum: React.FC<{ config: VideoCompositionProps }>
       <CameraRig3D camera={{ perspective: 1400, x: camX, y: camY, scale: camScale }}>
         <div
           style={{
-            width: 900,
+            width: 840,
             borderRadius: 48,
             background: "#FFFFFF",
             padding: "76px 64px",

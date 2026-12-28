@@ -20,9 +20,11 @@ export const Scene02SpotifyCamera: React.FC<{ config: VideoCompositionProps }> =
 
   const camRotateZ = frame < 34 ? 22 - phaseA * 2 : 20 - roll * 29; // +22deg -> +20deg -> -9deg
   const camRotateY = frame < 34 ? -6 + phaseA * 4 : -2 + roll * 8;
-  const camX = frame < 26 ? 190 - phaseA * 330 : -140 + whip * 175;
-  const camY = frame < 26 ? 210 - phaseA * 50 : 160 - whip * 395;
-  const camZ = frame < 26 ? phaseA * 90 : 50 + roll * 195;
+  const rawCamX = frame < 26 ? 50 - phaseA * 100 : -50 + whip * 85;
+  const camX = Math.max(-50, Math.min(50, rawCamX));
+  const camY = frame < 26 ? 120 - phaseA * 40 : 80 - whip * 180;
+  const camZ = frame < 26 ? phaseA * 40 : 40 + roll * 45;
+  const camScale = speedGraphInterpolate(frame, [0, 78], [0.94, 1.06], SPEED_GRAPH.counterRoll);
 
   const coverBlur = speedGraphInterpolate(frame, [12, 26], [0, 4.2]);
   const lowerTracksBlur = speedGraphInterpolate(frame, [34, 74], [0.5, 7.5]);
@@ -46,7 +48,7 @@ export const Scene02SpotifyCamera: React.FC<{ config: VideoCompositionProps }> =
           z: camZ,
           rotateY: camRotateY,
           rotateZ: camRotateZ,
-          scale: frame < 26 ? 1.15 : 1.18,
+          scale: camScale,
         }}
       >
         <SpotifyMockup

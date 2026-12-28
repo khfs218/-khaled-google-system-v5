@@ -17,7 +17,7 @@ export const Scene11ColdPhonePendulum: React.FC<{ config: VideoCompositionProps 
   const stage2 = frame >= 92;
   const stage3 = frame >= 145;
   const watchPop = dampedSpring(frame, fps, 145, "slam");
-  const pendulumDeg = Math.sin(frame * 0.068 - 0.6) * 24;
+  const pendulumDeg = Math.sin(frame * 0.068 - 0.6) * 14;
   const cdRot = frame * 2.2;
 
   return (
@@ -52,7 +52,7 @@ export const Scene11ColdPhonePendulum: React.FC<{ config: VideoCompositionProps 
         style={{
           position: "absolute",
           top: 340,
-          right: 64,
+          right: 185,
           padding: "20px 28px",
           borderRadius: 24,
           background: "rgba(15, 23, 42, 0.84)",
@@ -117,7 +117,7 @@ export const Scene11ColdPhonePendulum: React.FC<{ config: VideoCompositionProps 
         style={{
           position: "absolute",
           top: -60,
-          right: 170,
+          right: 40,
           zIndex: 20,
           transformOrigin: "50% 0%",
           transform: `rotate(${pendulumDeg}deg)`,
@@ -126,13 +126,29 @@ export const Scene11ColdPhonePendulum: React.FC<{ config: VideoCompositionProps 
         }}
       >
         <svg width={320} height={1120} viewBox="0 0 320 1120">
+          <defs>
+            <linearGradient id="handsetMetal" x1="0%" y1="0%" x2="100%" y2="0%">
+              <stop offset="0%" stopColor="#090D12" />
+              <stop offset="35%" stopColor="#1E2633" />
+              <stop offset="68%" stopColor="#2E3A4A" />
+              <stop offset="90%" stopColor="#121821" />
+              <stop offset="100%" stopColor="#00D8FF" stopOpacity="0.45" />
+            </linearGradient>
+            <linearGradient id="handsetCapMetal" x1="0%" y1="0%" x2="100%" y2="100%">
+              <stop offset="0%" stopColor="#2F3B4D" />
+              <stop offset="50%" stopColor="#141A24" />
+              <stop offset="100%" stopColor="#080B10" />
+            </linearGradient>
+          </defs>
           <path d="M160 0 C130 45, 190 90, 160 135 C130 180, 190 225, 160 270 C130 315, 190 360, 160 405 C130 450, 190 495, 160 540 C130 585, 190 630, 160 675" fill="none" stroke="#161A20" strokeWidth="16" strokeLinecap="round" />
           <path d="M160 0 C130 45, 190 90, 160 135 C130 180, 190 225, 160 270 C130 315, 190 360, 160 405 C130 450, 190 495, 160 540 C130 585, 190 630, 160 675" fill="none" stroke="rgba(255,255,255,0.16)" strokeWidth="4" strokeLinecap="round" />
           <g transform="translate(55, 650) rotate(12)">
-            <rect x="76" y="30" width="62" height="330" rx="30" fill="#11151B" stroke="#2C3440" strokeWidth="4" />
-            <ellipse cx="88" cy="62" rx="66" ry="48" fill="#151A22" stroke="#333D4B" strokeWidth="4" />
-            <ellipse cx="88" cy="332" rx="66" ry="48" fill="#151A22" stroke="#333D4B" strokeWidth="4" />
-            <path d="M126 70 L126 320" stroke="rgba(0,216,255,0.45)" strokeWidth="4" strokeLinecap="round" />
+            <rect x="76" y="30" width="62" height="330" rx="30" fill="url(#handsetMetal)" stroke="#334155" strokeWidth="3.5" />
+            <ellipse cx="88" cy="62" rx="66" ry="48" fill="url(#handsetCapMetal)" stroke="#3B495E" strokeWidth="3.5" />
+            <ellipse cx="88" cy="332" rx="66" ry="48" fill="url(#handsetCapMetal)" stroke="#3B495E" strokeWidth="3.5" />
+            <path d="M126 70 L126 320" stroke="rgba(0,216,255,0.58)" strokeWidth="4" strokeLinecap="round" />
+            <path d="M88 30 C118 30, 146 44, 150 62" fill="none" stroke="rgba(0,216,255,0.35)" strokeWidth="3" strokeLinecap="round" />
+            <path d="M88 300 C118 300, 146 314, 150 332" fill="none" stroke="rgba(0,216,255,0.35)" strokeWidth="3" strokeLinecap="round" />
           </g>
         </svg>
       </div>

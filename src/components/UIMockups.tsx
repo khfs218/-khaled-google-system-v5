@@ -12,7 +12,8 @@ export const DirectionalText: React.FC<{
     dir={dir}
     style={{
       direction: dir,
-      unicodeBidi: "plaintext",
+      unicodeBidi: "embed",
+      textAlign: dir === "rtl" ? "right" : "left",
       fontFamily: dir === "rtl" ? THEME.fonts.arabic : THEME.fonts.display,
       ...style,
     }}
@@ -53,8 +54,8 @@ export const SpotifyMockup: React.FC<{
 }) => (
   <div
     style={{
-      width: 980,
-      padding: "70px 64px",
+      width: 840,
+      padding: "56px 46px",
       borderRadius: 36,
       background: "linear-gradient(180deg, #1D3527 0%, #121212 38%)",
       boxShadow: "0 45px 120px rgba(0,0,0,0.85)",
@@ -162,6 +163,7 @@ export const SpotifyMockup: React.FC<{
           display: "flex",
           alignItems: "center",
           justifyContent: "space-between",
+          gap: 20,
           padding: "22px 26px",
           borderRadius: 16,
           background: track1Visible ? "rgba(29,185,84,0.12)" : "rgba(255,255,255,0.03)",
@@ -204,7 +206,7 @@ export const SpotifyMockup: React.FC<{
             {brandName}
           </div>
         </div>
-        <span style={{ fontFamily: THEME.fonts.mono, fontSize: 22, color: "#A3A3A3" }}>
+        <span style={{ fontFamily: THEME.fonts.mono, fontSize: 22, color: "#A3A3A3", flexShrink: 0 }}>
           0:03
         </span>
       </div>
@@ -214,6 +216,7 @@ export const SpotifyMockup: React.FC<{
           display: "flex",
           alignItems: "center",
           justifyContent: "space-between",
+          gap: 20,
           padding: "22px 26px",
           borderRadius: 16,
           background: track2Visible ? "rgba(255,255,255,0.08)" : "rgba(255,255,255,0.02)",
@@ -325,7 +328,7 @@ export const InstagramMockup: React.FC<{
 }) => (
   <div
     style={{
-      width: 880,
+      width: 820,
       borderRadius: 34,
       background: "#FFFFFF",
       boxShadow: "0 30px 90px rgba(0,0,0,0.16)",
@@ -363,7 +366,7 @@ export const InstagramMockup: React.FC<{
     <div
       style={{
         position: "relative",
-        width: 880,
+        width: 820,
         height: 820,
         overflow: "hidden",
         filter: mediaBlurPx > 0.1 ? `blur(${mediaBlurPx.toFixed(2)}px)` : undefined,
@@ -434,24 +437,13 @@ export interface AppleNoteLineItem {
   isActive: boolean;
 }
 
-export const AppleNotesMockup: React.FC<{
+export const AppleNotesHeader: React.FC<{
   dir: "rtl" | "ltr";
   timeLabel: string;
   silentLabel: string;
-  title: string;
   checkSlide: number;
-  cursorVisible: boolean;
-  items: AppleNoteLineItem[];
-}> = ({
-  dir,
-  timeLabel,
-  silentLabel,
-  title,
-  checkSlide,
-  cursorVisible,
-  items,
-}) => (
-  <div style={{ position: "relative", width: "100%", height: "100%" }}>
+}> = ({ dir, timeLabel, silentLabel, checkSlide }) => (
+  <>
     {/* iOS Status Bar */}
     <div
       style={{
@@ -537,75 +529,123 @@ export const AppleNotesMockup: React.FC<{
         ✓
       </div>
     </div>
+  </>
+);
 
-    {/* Body */}
-    <div
+export const AppleNotesBody: React.FC<{
+  dir: "rtl" | "ltr";
+  title: string;
+  cursorVisible: boolean;
+  items: AppleNoteLineItem[];
+}> = ({ dir, title, cursorVisible, items }) => (
+  <div
+    style={{
+      width: "100%",
+      height: "100%",
+      display: "flex",
+      flexDirection: "column",
+      justifyContent: "center",
+      padding: "0 92px",
+    }}
+  >
+    <DirectionalText
+      dir={dir}
       style={{
-        width: "100%",
-        height: "100%",
-        display: "flex",
-        flexDirection: "column",
-        justifyContent: "center",
-        padding: "0 86px",
+        fontSize: 70,
+        fontWeight: 700,
+        color: "#111827",
+        marginBottom: 42,
+        borderBottom: "2px solid #F1F5F9",
+        paddingBottom: 22,
       }}
     >
-      <DirectionalText
-        dir={dir}
-        style={{
-          fontSize: 70,
-          fontWeight: 700,
-          color: "#111827",
-          marginBottom: 42,
-          borderBottom: "2px solid #F1F5F9",
-          paddingBottom: 22,
-        }}
-      >
-        {title}
-      </DirectionalText>
+      {title}
+    </DirectionalText>
 
-      <div style={{ display: "flex", flexDirection: "column", gap: 36 }}>
-        {items.map((ln) => (
-          <DirectionalText
-            key={ln.brand}
-            dir={dir}
-            style={{ fontSize: 40, fontWeight: 600, color: "#1F2937", lineHeight: 1.5 }}
+    <div style={{ display: "flex", flexDirection: "column", gap: 36 }}>
+      {items.map((ln) => (
+        <DirectionalText
+          key={ln.brand}
+          dir={dir}
+          style={{ fontSize: 40, fontWeight: 600, color: "#1F2937", lineHeight: 1.5 }}
+        >
+          <LTRToken
+            style={{
+              color: "#D99A00",
+              fontWeight: 700,
+              marginLeft: dir === "rtl" ? 10 : 0,
+              marginRight: dir === "ltr" ? 10 : 0,
+            }}
           >
-            <span style={{ color: "#D99A00", fontWeight: 700 }}>{ln.prefix}</span>
-            <LTRToken
-              style={{
-                fontWeight: 700,
-                color: "#0F172A",
-                background: "#FEF3C7",
-                padding: "2px 12px",
-                borderRadius: 10,
-              }}
-            >
-              {ln.brand}
+            {ln.prefix.trim()}
+          </LTRToken>
+          <LTRToken
+            style={{
+              fontWeight: 700,
+              color: "#0F172A",
+              background: "#FEF3C7",
+              padding: "2px 12px",
+              borderRadius: 10,
+            }}
+          >
+            {ln.brand}
+          </LTRToken>
+          <span>{ln.shownBody}</span>
+          {ln.shownEnd && (
+            <LTRToken style={{ fontWeight: 700, color: "#0070F3" }}>
+              {ln.shownEnd}
             </LTRToken>
-            <span>{ln.shownBody}</span>
-            {ln.shownEnd && (
-              <LTRToken style={{ fontWeight: 700, color: "#0070F3" }}>
-                {ln.shownEnd}
-              </LTRToken>
-            )}
-            {ln.isActive && cursorVisible && (
-              <span
-                style={{
-                  display: "inline-block",
-                  width: 5,
-                  height: 44,
-                  background: "#F5B800",
-                  marginRight: dir === "rtl" ? 6 : 0,
-                  marginLeft: dir === "ltr" ? 6 : 0,
-                  verticalAlign: "middle",
-                  borderRadius: 3,
-                }}
-              />
-            )}
-          </DirectionalText>
-        ))}
-      </div>
+          )}
+          {ln.isActive && cursorVisible && (
+            <span
+              style={{
+                display: "inline-block",
+                width: 5,
+                height: 44,
+                background: "#F5B800",
+                marginRight: dir === "rtl" ? 6 : 0,
+                marginLeft: dir === "ltr" ? 6 : 0,
+                verticalAlign: "middle",
+                borderRadius: 3,
+              }}
+            />
+          )}
+        </DirectionalText>
+      ))}
     </div>
+  </div>
+);
+
+export const AppleNotesMockup: React.FC<{
+  dir: "rtl" | "ltr";
+  timeLabel: string;
+  silentLabel: string;
+  title: string;
+  checkSlide: number;
+  cursorVisible: boolean;
+  items: AppleNoteLineItem[];
+}> = ({
+  dir,
+  timeLabel,
+  silentLabel,
+  title,
+  checkSlide,
+  cursorVisible,
+  items,
+}) => (
+  <div style={{ position: "relative", width: "100%", height: "100%" }}>
+    <AppleNotesHeader
+      dir={dir}
+      timeLabel={timeLabel}
+      silentLabel={silentLabel}
+      checkSlide={checkSlide}
+    />
+    <AppleNotesBody
+      dir={dir}
+      title={title}
+      cursorVisible={cursorVisible}
+      items={items}
+    />
   </div>
 );
 
@@ -619,7 +659,7 @@ export const XComposerMockup: React.FC<{
 }> = ({ dir, domain, typedText, showCursor, mediaSlot }) => (
   <div
     style={{
-      width: 920,
+      width: 840,
       borderRadius: 34,
       background: "#0B0E14",
       border: "1.5px solid #242C37",

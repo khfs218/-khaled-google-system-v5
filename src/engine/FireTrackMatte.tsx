@@ -27,7 +27,7 @@ export const FireTrackMatte: React.FC<{
   fireImagePath,
   fireScale = 1.15,
   wordScale = 1,
-  hueRotateDeg = 190,
+  hueRotateDeg = 185,
 }) => {
   const maskId = "fire-alpha-track-matte";
 
@@ -39,6 +39,7 @@ export const FireTrackMatte: React.FC<{
           <OffthreadVideo
             src={staticFile(fireVideoPath)}
             muted
+            startFrom={120}
             style={{
               width: "100%",
               height: "100%",
@@ -69,7 +70,7 @@ export const FireTrackMatte: React.FC<{
         }}
       />
 
-      {/* INNER TRACK MATTE LAYER: Live Inverted Cyan Fire clipped strictly inside SVG <mask> letters */}
+      {/* INNER TRACK MATTE LAYER: Live Cyan Fire clipped strictly inside SVG <mask> letters */}
       <AbsoluteFill
         style={{
           display: "flex",
@@ -134,12 +135,13 @@ export const FireTrackMatte: React.FC<{
                 <OffthreadVideo
                   src={staticFile(fireVideoPath)}
                   muted
+                  startFrom={120}
                   style={{
                     width: "100%",
                     height: "100%",
                     objectFit: "cover",
                     transform: `scale(${fireScale * 1.06})`,
-                    filter: `invert(1) hue-rotate(${hueRotateDeg}deg) saturate(2.9) brightness(1.38) contrast(1.25)`,
+                    filter: `hue-rotate(${hueRotateDeg}deg) saturate(3.4) brightness(1.5) contrast(1.35)`,
                   }}
                 />
               ) : (
@@ -150,7 +152,7 @@ export const FireTrackMatte: React.FC<{
                     height: "100%",
                     objectFit: "cover",
                     transform: `scale(${fireScale * 1.06})`,
-                    filter: `invert(1) hue-rotate(${hueRotateDeg}deg) saturate(2.9) brightness(1.38) contrast(1.25)`,
+                    filter: `hue-rotate(${hueRotateDeg}deg) saturate(3.4) brightness(1.5) contrast(1.35)`,
                   }}
                 />
               )}

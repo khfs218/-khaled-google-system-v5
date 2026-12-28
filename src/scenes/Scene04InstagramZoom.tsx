@@ -24,9 +24,9 @@ export const Scene04InstagramZoom: React.FC<{ config: VideoCompositionProps }> =
       ? speedGraphInterpolate(frame, [88, 92, 98], [0, 7.5, 0], SPEED_GRAPH.extremeEaseOut)
       : 0;
 
-  const camScale = frame < 30 ? 1.92 - revealOut * 0.96 : 0.96 + diveIn * 0.42;
-  const camY = frame < 30 ? 130 * (1 - revealOut) : -diveIn * 340;
-  const camX = frame < 30 ? 0 : -diveIn * 35;
+  const camScale = frame < 30 ? 1.92 - revealOut * 0.96 : 0.96 + diveIn * 0.17;
+  const camY = frame < 30 ? 130 * (1 - revealOut) : -diveIn * 210;
+  const camX = 0;
   const camRotZ = frame < 30 ? 0 : -diveIn * 4.5;
 
   const line1Full = copy.instagram.captionLine1;
