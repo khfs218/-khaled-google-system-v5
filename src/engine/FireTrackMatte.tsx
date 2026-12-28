@@ -27,7 +27,7 @@ export const FireTrackMatte: React.FC<{
   fireImagePath,
   fireScale = 1.15,
   wordScale = 1,
-  hueRotateDeg = 185,
+  hueRotateDeg = 175,
 }) => {
   const maskId = "fire-alpha-track-matte";
 
@@ -70,13 +70,13 @@ export const FireTrackMatte: React.FC<{
         }}
       />
 
-      {/* INNER TRACK MATTE LAYER: Live Cyan Fire clipped strictly inside SVG <mask> letters */}
+      {/* INNER TRACK MATTE LAYER: Cyan backing + Live Cyan Fire + Sharp Cyan Outer Stroke */}
       <AbsoluteFill
         style={{
           display: "flex",
           alignItems: "center",
           justifyContent: "center",
-          filter: `drop-shadow(0 0 38px rgba(0,216,255,0.85))`,
+          filter: "drop-shadow(0 0 38px rgba(0,216,255,0.85))",
         }}
       >
         <svg
@@ -116,6 +116,27 @@ export const FireTrackMatte: React.FC<{
             </mask>
           </defs>
 
+          {/* Subtle glowing cyan backing layer so edge letters never disappear */}
+          <g
+            transform={`translate(${THEME.width / 2}, ${
+              THEME.height / 2
+            }) scale(${wordScale})`}
+          >
+            <text
+              x={0}
+              y={0}
+              textAnchor="middle"
+              dominantBaseline="central"
+              direction={dir}
+              fill="rgba(0, 216, 255, 0.24)"
+              fontFamily={fontFamily}
+              fontWeight={700}
+              fontSize={fontSize}
+            >
+              {text}
+            </text>
+          </g>
+
           <foreignObject
             x={0}
             y={0}
@@ -140,8 +161,9 @@ export const FireTrackMatte: React.FC<{
                     width: "100%",
                     height: "100%",
                     objectFit: "cover",
-                    transform: `scale(${fireScale * 1.06})`,
-                    filter: `hue-rotate(${hueRotateDeg}deg) saturate(3.4) brightness(1.5) contrast(1.35)`,
+                    transform: "scale(1.68)",
+                    transformOrigin: "50% 62%",
+                    filter: `hue-rotate(${hueRotateDeg}deg) saturate(3.8) brightness(1.85) contrast(1.25)`,
                   }}
                 />
               ) : (
@@ -151,13 +173,39 @@ export const FireTrackMatte: React.FC<{
                     width: "100%",
                     height: "100%",
                     objectFit: "cover",
-                    transform: `scale(${fireScale * 1.06})`,
-                    filter: `hue-rotate(${hueRotateDeg}deg) saturate(3.4) brightness(1.5) contrast(1.35)`,
+                    transform: "scale(1.68)",
+                    transformOrigin: "50% 62%",
+                    filter: `hue-rotate(${hueRotateDeg}deg) saturate(3.8) brightness(1.85) contrast(1.25)`,
                   }}
                 />
               )}
             </div>
           </foreignObject>
+
+          {/* Sharp electric-cyan outer stroke keeping edge letters razor-sharp */}
+          <g
+            transform={`translate(${THEME.width / 2}, ${
+              THEME.height / 2
+            }) scale(${wordScale})`}
+            style={{ filter: "drop-shadow(0 0 12px rgba(0,229,255,0.75))" }}
+          >
+            <text
+              x={0}
+              y={0}
+              textAnchor="middle"
+              dominantBaseline="central"
+              direction={dir}
+              fill="none"
+              stroke="#00E5FF"
+              strokeWidth={3.5}
+              strokeOpacity={0.85}
+              fontFamily={fontFamily}
+              fontWeight={700}
+              fontSize={fontSize}
+            >
+              {text}
+            </text>
+          </g>
         </svg>
       </AbsoluteFill>
     </AbsoluteFill>

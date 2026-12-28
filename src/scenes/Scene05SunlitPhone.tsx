@@ -32,9 +32,9 @@ export const Scene05SunlitPhone: React.FC<{ config: VideoCompositionProps }> = (
   const phoneRotZ = frame < 96 ? 5 - snapIn * 3.5 : 1.5 - whipOut * 5.5;
 
   const notifText = copy.sunlitPhone.notifText;
-  const notifChars = Math.floor(speedGraphInterpolate(frame, [52, 108], [0, notifText.length]));
+  const notifChars = Math.floor(speedGraphInterpolate(frame, [52, 96], [0, notifText.length]));
   const underlineDraw = speedGraphInterpolate(frame, [202, 238], [0, 1]);
-  const deskKenBurns = speedGraphInterpolate(frame, [0, 270], [1.02, 1.1], SPEED_GRAPH.counterRoll);
+  const deskKenBurns = speedGraphInterpolate(frame, [0, 270], [1.02, 1.06], SPEED_GRAPH.counterRoll);
 
   return (
     <AbsoluteFill style={{ overflow: "hidden", background: "#2A180D" }}>

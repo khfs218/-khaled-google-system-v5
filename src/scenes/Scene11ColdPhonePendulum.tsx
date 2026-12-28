@@ -17,7 +17,7 @@ export const Scene11ColdPhonePendulum: React.FC<{ config: VideoCompositionProps 
   const stage2 = frame >= 92;
   const stage3 = frame >= 145;
   const watchPop = dampedSpring(frame, fps, 145, "slam");
-  const pendulumDeg = Math.sin(frame * 0.068 - 0.6) * 14;
+  const pendulumDeg = Math.sin(frame * 0.062 - 0.5) * 8;
   const cdRot = frame * 2.2;
 
   return (
@@ -116,11 +116,11 @@ export const Scene11ColdPhonePendulum: React.FC<{ config: VideoCompositionProps 
       <div
         style={{
           position: "absolute",
-          top: -60,
-          right: 40,
+          top: -55,
+          right: -35,
           zIndex: 20,
           transformOrigin: "50% 0%",
-          transform: `rotate(${pendulumDeg}deg)`,
+          transform: `rotate(${pendulumDeg}deg) scale(0.76)`,
           filter: "drop-shadow(0 30px 45px rgba(0,0,0,0.92))",
           pointerEvents: "none",
         }}
@@ -153,7 +153,7 @@ export const Scene11ColdPhonePendulum: React.FC<{ config: VideoCompositionProps 
         </svg>
       </div>
 
-      <div style={{ position: "absolute", bottom: 120, left: 70, right: 70, fontFamily: THEME.fonts.mono, fontSize: 20, color: "rgba(255,255,255,0.34)", textAlign: "center", letterSpacing: "0.1em" }}>
+      <div style={{ position: "absolute", bottom: 120, left: 48, right: 48, fontFamily: THEME.fonts.mono, fontSize: 17, color: "rgba(255,255,255,0.34)", textAlign: "center", letterSpacing: "0.08em", whiteSpace: "nowrap" }}>
         INNOVATING MEANS SHIPPING STUDIO MOTION AT 60FPS WITH ZERO HARDWARE LIMITS
       </div>
 

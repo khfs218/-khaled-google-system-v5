@@ -63,12 +63,12 @@ export const Scene08StepperPendulum: React.FC<{ config: VideoCompositionProps }>
   const line23 = speedGraphInterpolate(frame, [148, 176], [0, 1]);
   const step3 = dampedSpring(frame, fps, 170, "pop");
 
-  const camScale = speedGraphInterpolate(frame, [0, 52, 90, 290, 312], [0.98, 1.0, 1.16, 1.16, 1.12], SPEED_GRAPH.counterRoll);
+  const camScale = speedGraphInterpolate(frame, [0, 52, 90, 290, 312], [0.98, 1.0, 1.12, 1.12, 1.1], SPEED_GRAPH.counterRoll);
   const dirSign = isRTL ? 1 : -1;
   const camX = speedGraphInterpolate(
     frame,
     [0, 55, 108, 165, 222, 285],
-    [0, 0, -75 * dirSign, 65 * dirSign, -75 * dirSign, 65 * dirSign],
+    [0, 0, -42 * dirSign, 42 * dirSign, -42 * dirSign, 42 * dirSign],
     SPEED_GRAPH.counterRoll
   );
   const camY = speedGraphInterpolate(frame, [0, 60, 130, 215, 295], [20, 80, 10, -140, -155], SPEED_GRAPH.counterRoll);

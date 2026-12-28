@@ -78,7 +78,10 @@ export const KhaledGoogleSystem: React.FC<Partial<VideoCompositionProps>> = (
       </Sequence>
 
       {/* Master Audio & Synchronized Procedural SFX Mix */}
-      <Audio src={staticFile("sfx/ambient_bed.wav")} volume={0.34} />
+      <Audio
+        src={staticFile("sfx/ambient_bed.wav")}
+        volume={DETECTED_ASSETS.voiceoverAudio ? 0.10 : 0.22}
+      />
       {DETECTED_ASSETS.voiceoverAudio && (
         <Audio src={staticFile(DETECTED_ASSETS.voiceoverAudio)} volume={1.0} />
       )}
@@ -120,7 +123,7 @@ export const KhaledGoogleSystem: React.FC<Partial<VideoCompositionProps>> = (
         <Audio src={staticFile("sfx/clock_tick.wav")} volume={0.52} />
       </Sequence>
       <Sequence from={TIMELINE.s06_nightClock.start + 108} durationInFrames={32}>
-        <Audio src={staticFile("sfx/clock_lock.wav")} volume={0.82} />
+        <Audio src={staticFile("sfx/clock_lock.wav")} volume={0.26} />
       </Sequence>
       {[24, 38, 52, 78, 92, 108, 132, 148, 162].map((offset) => (
         <Sequence key={`note-key-${offset}`} from={TIMELINE.s07_appleNotes.start + offset} durationInFrames={8}>
@@ -128,13 +131,13 @@ export const KhaledGoogleSystem: React.FC<Partial<VideoCompositionProps>> = (
         </Sequence>
       ))}
       <Sequence from={TIMELINE.s08_stepper.start + 104} durationInFrames={24}>
-        <Audio src={staticFile("sfx/sparkle_ping.wav")} volume={0.52} />
+        <Audio src={staticFile("sfx/sparkle_ping.wav")} volume={0.20} />
       </Sequence>
       <Sequence from={TIMELINE.s08_stepper.start + 212} durationInFrames={24}>
-        <Audio src={staticFile("sfx/sparkle_ping.wav")} volume={0.56} />
+        <Audio src={staticFile("sfx/sparkle_ping.wav")} volume={0.20} />
       </Sequence>
       <Sequence from={TIMELINE.s09_breather.start + 76} durationInFrames={26}>
-        <Audio src={staticFile("sfx/sparkle_ping.wav")} volume={0.68} />
+        <Audio src={staticFile("sfx/sparkle_ping.wav")} volume={0.20} />
       </Sequence>
       <Sequence from={TIMELINE.s11_coldPhone.start + 145} durationInFrames={38}>
         <Audio src={staticFile("sfx/stamp_slam.wav")} volume={0.78} />

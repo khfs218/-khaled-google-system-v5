@@ -22,7 +22,7 @@ export const Scene13FireClimaxCRT: React.FC<{ config: VideoCompositionProps }> =
   const typedChars = Math.floor(speedGraphInterpolate(frame, [8, 108], [0, tweetText.length]));
   const zoomOutX = speedGraphInterpolate(frame, [118, 152], [0, 1]);
   const xScale = 1.14 - zoomOutX * 0.19;
-  const xY = 290 * (1 - zoomOutX);
+  const xY = 0;
   const xPan = speedGraphInterpolate(frame, [0, 118], [-32, 24], SPEED_GRAPH.counterRoll);
 
   const climaxFrame = Math.max(0, frame - 240);
@@ -102,7 +102,7 @@ export const Scene13FireClimaxCRT: React.FC<{ config: VideoCompositionProps }> =
           </CameraRig3D>
         </AbsoluteFill>
       ) : (
-        /* TRUE SVG <mask> ALPHA TRACK MATTE + hue-rotate(185deg) cyan fire */
+        /* TRUE SVG <mask> ALPHA TRACK MATTE + hue-rotate(175deg) cyan fire + backing/stroke */
         <FireTrackMatte
           text={copy.fireClimax.climaxWord}
           dir={copy.dir}
@@ -112,7 +112,7 @@ export const Scene13FireClimaxCRT: React.FC<{ config: VideoCompositionProps }> =
           fireImagePath={DETECTED_ASSETS.fireImage}
           fireScale={fireZoom}
           wordScale={0.72 + wordBurst * 0.34}
-          hueRotateDeg={185}
+          hueRotateDeg={175}
         />
       )}
 

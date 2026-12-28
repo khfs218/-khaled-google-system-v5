@@ -26,7 +26,7 @@ export const Scene06NightClockRack: React.FC<{ config: VideoCompositionProps }> 
     SPEED_GRAPH.extremeEaseOut
   );
 
-  const camScale = speedGraphInterpolate(frame, [0, 198], [1.0, 1.14], SPEED_GRAPH.counterRoll);
+  const camScale = speedGraphInterpolate(frame, [0, 198], [1.0, 1.06], SPEED_GRAPH.counterRoll);
   const camX = speedGraphInterpolate(frame, [80, 198], [0, 42]);
 
   const getClockDigits = (): string => {
@@ -80,7 +80,7 @@ export const Scene06NightClockRack: React.FC<{ config: VideoCompositionProps }> 
           flexDirection: "column",
           alignItems: "center",
           justifyContent: "flex-start",
-          paddingTop: 295,
+          paddingTop: 215,
           transform: `scale(${camScale * 0.96})`,
         }}
       >

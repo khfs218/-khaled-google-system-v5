@@ -3,37 +3,25 @@ import path from "node:path";
 
 const root = process.cwd();
 const exists = (rel) => fs.existsSync(path.join(root, "public", rel));
+const IMAGE_EXTS = [".jpg", ".jpeg", ".png", ".webp"];
+const findImage = (baseName, fallback) => {
+  for (const ext of IMAGE_EXTS) {
+    const rel = `images/${baseName}${ext}`;
+    if (exists(rel)) return rel;
+  }
+  return fallback;
+};
 
 const detected = {
   introVideo: exists("videos/intro_invoice_slam.mp4") ? "videos/intro_invoice_slam.mp4" : null,
   fireVideo: exists("videos/fire_climax.mp4") ? "videos/fire_climax.mp4" : null,
   outroVideo: exists("videos/outro_khaled_phone.mp4") ? "videos/outro_khaled_phone.mp4" : null,
 
-  introImage: exists("images/intro_invoice_slam.jpg")
-    ? "images/intro_invoice_slam.jpg"
-    : exists("images/intro_invoice_slam.png")
-    ? "images/intro_invoice_slam.png"
-    : null,
-  sunlitDeskImage: exists("images/sunlit_desk.jpg")
-    ? "images/sunlit_desk.jpg"
-    : exists("images/sunlit_desk.png")
-    ? "images/sunlit_desk.png"
-    : "images/sunlit_desk_fallback.jpg",
-  nightDeskImage: exists("images/night_desk.jpg")
-    ? "images/night_desk.jpg"
-    : exists("images/night_desk.png")
-    ? "images/night_desk.png"
-    : "images/night_desk_fallback.jpg",
-  fireImage: exists("images/fire_climax.jpg")
-    ? "images/fire_climax.jpg"
-    : exists("images/fire_climax.png")
-    ? "images/fire_climax.png"
-    : "images/fire_climax_fallback.jpg",
-  outroPhoneImage: exists("images/outro_khaled_phone.jpg")
-    ? "images/outro_khaled_phone.jpg"
-    : exists("images/outro_khaled_phone.png")
-    ? "images/outro_khaled_phone.png"
-    : null,
+  introImage: findImage("intro_invoice_slam", null),
+  sunlitDeskImage: findImage("sunlit_desk", "images/sunlit_desk_fallback.jpg"),
+  nightDeskImage: findImage("night_desk", "images/night_desk_fallback.jpg"),
+  fireImage: findImage("fire_climax", "images/fire_climax_fallback.jpg"),
+  outroPhoneImage: findImage("outro_khaled_phone", null),
 
   voiceoverAudio: exists("audio/voiceover.wav")
     ? "audio/voiceover.wav"

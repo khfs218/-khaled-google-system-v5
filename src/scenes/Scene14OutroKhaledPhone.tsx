@@ -81,15 +81,16 @@ export const Scene14OutroKhaledPhone: React.FC<{ config: VideoCompositionProps }
       <CameraRig3D
         camera={{
           perspective: 1000,
-          y: -125 + (1 - notifSpring) * -56 + floatY,
+          x: 52,
+          y: -120 + (1 - notifSpring) * -56 + floatY,
           scale: 0.86 + notifSpring * 0.14,
           rotateY: 12,
           rotateX: 6,
-          rotateZ: 8,
+          rotateZ: 9,
         }}
         style={{ opacity: notifSpring }}
       >
-        <div style={{ position: "relative", width: 740 }}>
+        <div style={{ position: "relative", width: 620 }}>
           <div
             style={{
               position: "absolute",
@@ -105,7 +106,7 @@ export const Scene14OutroKhaledPhone: React.FC<{ config: VideoCompositionProps }
             style={{
               position: "relative",
               borderRadius: 36,
-              padding: "34px 38px",
+              padding: "22px 28px",
               background: "rgba(12, 18, 26, 0.84)",
               backdropFilter: "blur(24px)",
               border: `2px solid ${config.secondaryCyanColor}99`,
@@ -113,14 +114,14 @@ export const Scene14OutroKhaledPhone: React.FC<{ config: VideoCompositionProps }
               display: "flex",
               flexDirection: isRTL ? "row-reverse" : "row",
               alignItems: "center",
-              gap: 28,
+              gap: 20,
             }}
           >
             <div
               style={{
-                width: 96,
-                height: 96,
-                borderRadius: 26,
+                width: 76,
+                height: 76,
+                borderRadius: 20,
                 background: `${config.secondaryCyanColor}1E`,
                 boxShadow: deepBoxGlow(config.secondaryCyanColor, 0.45),
                 display: "flex",
@@ -129,7 +130,7 @@ export const Scene14OutroKhaledPhone: React.FC<{ config: VideoCompositionProps }
                 flexShrink: 0,
               }}
             >
-              <KhaledTechLogo size={74} />
+              <KhaledTechLogo size={58} />
             </div>
 
             <div style={{ flex: 1 }}>
@@ -139,13 +140,13 @@ export const Scene14OutroKhaledPhone: React.FC<{ config: VideoCompositionProps }
                   flexDirection: isRTL ? "row-reverse" : "row",
                   justifyContent: "space-between",
                   alignItems: "center",
-                  marginBottom: 10,
+                  marginBottom: 8,
                 }}
               >
-                <LTRToken style={{ fontSize: 34, fontWeight: 700, color: config.secondaryCyanColor }}>
+                <LTRToken style={{ fontSize: 28, fontWeight: 700, color: config.secondaryCyanColor }}>
                   {config.brandName}
                 </LTRToken>
-                <DirectionalText dir={copy.dir} style={{ fontSize: 24, fontWeight: 500, color: "rgba(226, 232, 240, 0.68)" }}>
+                <DirectionalText dir={copy.dir} style={{ fontSize: 22, fontWeight: 500, color: "rgba(226, 232, 240, 0.68)" }}>
                   {copy.outro.nowLabel}
                 </DirectionalText>
               </div>
@@ -153,11 +154,12 @@ export const Scene14OutroKhaledPhone: React.FC<{ config: VideoCompositionProps }
               <DirectionalText
                 dir={copy.dir}
                 style={{
-                  fontSize: 42,
+                  fontSize: 32,
                   fontWeight: 700,
                   color: "#FFFFFF",
-                  lineHeight: 1.35,
+                  lineHeight: 1.3,
                   textShadow: `0 2px 18px ${config.secondaryCyanColor}55`,
+                  whiteSpace: "nowrap",
                 }}
               >
                 {copy.outro.notifBody}

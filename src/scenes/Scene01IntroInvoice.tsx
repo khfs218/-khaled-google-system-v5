@@ -126,16 +126,17 @@ export const Scene01IntroInvoice: React.FC<{ config: VideoCompositionProps }> = 
                     borderRadius: "50%",
                     border: `4px solid ${config.primaryNeonColor}`,
                     opacity: ringOpacity,
-                    transform: `translateY(210px) scale(${ringScale})`,
+                    transform: `translateY(255px) scale(${ringScale})`,
                   }}
                 />
                 <div
                   style={{
-                    transform: `translateY(210px) scale(${stampScale}) rotate(-11deg)`,
-                    padding: "18px 46px",
+                    transform: `translateY(255px) scale(${stampScale}) rotate(-11deg)`,
+                    padding: "14px 40px",
                     borderRadius: 24,
-                    background: "rgba(3, 24, 14, 0.78)",
-                    border: `5px solid ${config.primaryNeonColor}`,
+                    background: "rgba(3, 24, 14, 0.38)",
+                    backdropFilter: "blur(6px)",
+                    border: "3px solid #00FF66",
                     boxShadow: deepBoxGlow(config.primaryNeonColor, 1.1),
                     display: "flex",
                     flexDirection: "column",

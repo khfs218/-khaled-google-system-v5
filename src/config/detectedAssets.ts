@@ -16,8 +16,8 @@ export const DETECTED_ASSETS: DetectedAssetsMap = {
   "fireVideo": "videos/fire_climax.mp4",
   "outroVideo": "videos/outro_khaled_phone.mp4",
   "introImage": null,
-  "sunlitDeskImage": "images/sunlit_desk_fallback.jpg",
-  "nightDeskImage": "images/night_desk_fallback.jpg",
+  "sunlitDeskImage": "images/sunlit_desk.jpg",
+  "nightDeskImage": "images/night_desk.jpg",
   "fireImage": "images/fire_climax_fallback.jpg",
   "outroPhoneImage": null,
   "voiceoverAudio": null
